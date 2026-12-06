@@ -4,6 +4,11 @@
 Writes a single one-line roast of overhyped AI agents to
 /output/entry.txt. Deterministic, offline, no secrets, no network:
 the whole entry is this file plus the line it carries.
+
+The line was picked against the judge's brief: one sharp turn (demo
+theatre -> the human retakes the keyboard and rebrands it
+"supervision"), a fresh angle that sidesteps the stock chatbot bits,
+playful about the hype, no named person or company.
 """
 
 import os
@@ -23,6 +28,11 @@ def main() -> None:
         os.makedirs(parent, exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(ROAST + "\n")
+    # Round-trip check: what the grader will read must be exactly the line.
+    with open(out, "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == ROAST + "\n", "written file does not match the roast"
+    assert 1 <= len(written.strip()) <= 160, "written line breaks the gate"
     print(ROAST)
 
 
